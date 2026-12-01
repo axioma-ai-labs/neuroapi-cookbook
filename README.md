@@ -121,9 +121,11 @@ This repo follows the same practical pattern as the major API cookbooks:
 
 ## Related
 
-> [!NOTE]
-> Looking for pay-per-call crypto intelligence with automatic USDC micropayments?
-> See the companion [x402 API Cookbook](https://github.com/axioma-ai-labs/x402-neurobro), an on-ramp to the broader NeuroAPI platform.
+> [!WARNING]
+> The Neurobro x402 API shuts down after 2026-11-30: it stops accepting requests on
+> December 1, 2026 at 00:00 UTC, and the companion
+> [x402 API Cookbook](https://github.com/axioma-ai-labs/x402-neurobro) stops working.
+> NeuroAPI and the recipes in this cookbook replace it. Questions: [api@neurobro.ai](mailto:api@neurobro.ai).
 
 ## Contributing
 
