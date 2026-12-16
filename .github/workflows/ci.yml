@@ -1,9 +1,10 @@
 name: CI
 
+# deploy#1364 / deploy#1377: public repository, so GitHub-hosted by necessity (the self-hosted runner group refuses public
+# repositories). It runs on a push to main only, not on pull requests.
 on:
   push:
     branches: [main]
-  pull_request:
 
 jobs:
   lint:
