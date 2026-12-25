@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://neuroapi.neurobro.ai/docs"><img src="https://img.shields.io/badge/docs-NeuroAPI-dc2626" alt="Docs"></a>
-  <img src="https://img.shields.io/badge/python-3.9%2B-blue" alt="Python 3.9+">
+  <img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT"></a>
 </p>
 
@@ -118,6 +118,14 @@ The dashboard shows the full key once. Keep it in `.env` or a secret manager, ne
 - Guides: [authentication](https://neuroapi.neurobro.ai/docs/guides/authentication), [rate limits](https://neuroapi.neurobro.ai/docs/guides/rate-limits), [billing](https://neuroapi.neurobro.ai/docs/guides/billing), [errors](https://neuroapi.neurobro.ai/docs/guides/errors), [idempotency](https://neuroapi.neurobro.ai/docs/guides/idempotency)
 - [API reference](https://neuroapi.neurobro.ai/docs/api) and [pricing](https://neuroapi.neurobro.ai/docs/pricing)
 - [MCP server](https://neuroapi.neurobro.ai/docs/mcp) and [MCP clients](https://neuroapi.neurobro.ai/docs/mcp/clients)
+
+## Related
+
+> [!WARNING]
+> The Neurobro x402 API shuts down after 2026-11-30: it stops accepting requests on
+> December 1, 2026 at 00:00 UTC, and the companion
+> [x402 API Cookbook](https://github.com/axioma-ai-labs/x402-neurobro) stops working.
+> NeuroAPI and the recipes in this cookbook replace it. Questions: [api@neurobro.ai](mailto:api@neurobro.ai).
 
 NeuroAPI answers are AI research, not financial advice. They can be wrong, and you decide what to do with them.
 
