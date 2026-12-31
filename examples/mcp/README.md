@@ -1,6 +1,6 @@
 # MCP setup
 
-NeuroAPI's remote MCP server speaks Streamable HTTP. It exposes one tool, `ask_neuroapi`. Inputs match a non-streaming `POST /agent/ask`: `prompt` (required), plus optional `mode`, `message_history`, `system_prompt`, and `output_schema`.
+NeuroAPI's remote MCP server speaks Streamable HTTP. The main tool is `ask_neuroapi`. Its inputs match a non-streaming `POST /agent/ask`: `prompt` (required), plus optional `mode`, `message_history`, `system_prompt`, and `output_schema`.
 
 ```text
 https://api.neurobro.ai/api/v1/mcp

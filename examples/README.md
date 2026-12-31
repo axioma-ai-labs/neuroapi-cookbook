@@ -28,7 +28,7 @@ The examples target `https://api.neurobro.ai/api/v1` by default. Set `NEUROAPI_B
 
 - `/health` is free and is the right deploy-time smoke test.
 - `/agent/ask` defaults to `mode="smart"` and `stream=false`.
-- `fast`, `smart`, and `max` trade off capability and `usage.cost_units`; `max` requires Pro or Enterprise access.
+- `fast`, `smart`, and `max` trade off capability and `usage.cost_units`; `max` requires Pro, Scale, or Enterprise access.
 - The server does not store chat state for you. Send `message_history` on every follow-up request.
 - Retry only `429` and `503` by default. Honor `Retry-After` and cap attempts.
 - Use `Idempotency-Key` for sync `/agent/ask` retries representing the same logical operation. Streaming responses are not cached.
