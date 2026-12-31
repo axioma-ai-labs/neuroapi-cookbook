@@ -27,21 +27,23 @@ NeuroAPI answers research questions about crypto, stocks, forex, commodities, an
 | Authenticate | Send your key in the `X-API-Key` header. |
 | Keep context | You own the conversation: resend earlier turns in `message_history`. |
 | Shape the answer | `system_prompt` adds your instructions. `output_schema` (a JSON Schema, non-streaming only) returns a validated object in `output`. |
-| Pick the depth | `mode` is `fast` (1 unit), `smart` (2 units, the default), or `max` (8 units, Pro and Enterprise). |
+| Pick the depth | `mode` is `fast` (2 units), `smart` (2 units, the default), or `max` (8 units, Pro, Scale, and Enterprise). |
 | Know the cost | `usage.cost_units` on each successful response is what that call debited. |
 | Use it from an agent | The same research is the MCP tool `ask_neuroapi`. |
+| Read data directly | `GET /api/v1/data/...` routes return disclosed trades, the US economic calendar, and more as JSON, without the agent. |
 
 ## Plans
 
-Every plan includes REST, streaming, JSON output, and the MCP server.
+Every plan includes REST, streaming, JSON output, the MCP server, and data routes.
 
 | Plan | Price | Monthly quota | Modes |
 | --- | --- | --- | --- |
 | Starter | $49 / month | 10,000 cost units | `fast`, `smart` |
 | Pro | $299 / month | 100,000 cost units | `fast`, `smart`, `max` |
-| Enterprise | Custom | from 1,000,000 cost units | `fast`, `smart`, `max` |
+| Scale | $999, $2,399, or $4,599 / month | 400,000, 1,000,000, or 2,000,000 cost units | `fast`, `smart`, `max` |
+| Enterprise | Custom | above 2,000,000 cost units | `fast`, `smart`, `max` |
 
-Rate limits, key caps, and what counts against your quota are on the [pricing page](https://neuroapi.neurobro.ai/docs/pricing).
+[Data routes](https://neuroapi.neurobro.ai/docs/api/data) use separate data credits, not cost units, and some need Pro or above. Rate limits, key caps, and what counts against your quota are on the [pricing page](https://neuroapi.neurobro.ai/docs/pricing).
 
 ## Quickstart
 
@@ -85,7 +87,7 @@ Rate limits, key caps, and what counts against your quota are on the [pricing pa
 
 ## Use it from your AI agent (MCP)
 
-Point any MCP client at the remote server. It speaks Streamable HTTP and exposes one tool, `ask_neuroapi`, which takes the same fields as a non-streaming `POST /agent/ask`: `prompt`, plus optional `mode`, `message_history`, `system_prompt`, and `output_schema`.
+Point any MCP client at the remote server. It speaks Streamable HTTP. The `ask_neuroapi` tool takes the same fields as a non-streaming `POST /agent/ask`: `prompt`, plus optional `mode`, `message_history`, `system_prompt`, and `output_schema`. With a key on Pro or above, you also get `get_public_disclosures`.
 
 ```text
 https://api.neurobro.ai/api/v1/mcp
@@ -93,13 +95,15 @@ https://api.neurobro.ai/api/v1/mcp
 
 Send your key in the `X-API-Key` header. On this endpoint only, `Authorization: Bearer` also works for clients with just a token field. Never put the key in the URL.
 
+Claude Code and Claude can also sign in with your Neurobro account, with no key. Those requests count against your Neurobro app account, and add read-only [tools for your account and data](https://neuroapi.neurobro.ai/docs/mcp#tools).
+
 | Client | Setup |
 | --- | --- |
 | Claude Code | `claude mcp add --transport http neuroapi https://api.neurobro.ai/api/v1/mcp --header "X-API-Key: $NEUROAPI_KEY"`, or [claude-code.mcp.json](examples/mcp/claude-code.mcp.json) as `.mcp.json`. |
 | Cursor | [cursor.mcp.json](examples/mcp/cursor.mcp.json) as `~/.cursor/mcp.json` or `.cursor/mcp.json`. |
 | VS Code | [vscode.mcp.json](examples/mcp/vscode.mcp.json) as `.vscode/mcp.json`. |
 
-Claude Desktop and other clients: see [Connect a client](https://neuroapi.neurobro.ai/docs/mcp/clients). For ready-made agent skills, see [neurobro-skills](https://github.com/axioma-ai-labs/neurobro-skills).
+Claude, Codex, and other clients: see [Connect a client](https://neuroapi.neurobro.ai/docs/mcp/clients). For ready-made agent skills, see [neurobro-skills](https://github.com/axioma-ai-labs/neurobro-skills).
 
 ## Configuration
 
@@ -122,9 +126,9 @@ The dashboard shows the full key once. Keep it in `.env` or a secret manager, ne
 ## Related
 
 > [!WARNING]
-> The Neurobro x402 API shuts down after 2026-11-30: it stops accepting requests on
+> The Neurobro x402 API has shut down: it stopped accepting requests on
 > December 1, 2026 at 00:00 UTC, and the companion
-> [x402 API Cookbook](https://github.com/axioma-ai-labs/x402-neurobro) stops working.
+> [x402 API Cookbook](https://github.com/axioma-ai-labs/x402-neurobro) no longer works.
 > NeuroAPI and the recipes in this cookbook replace it. Questions: [api@neurobro.ai](mailto:api@neurobro.ai).
 
 NeuroAPI answers are AI research, not financial advice. They can be wrong, and you decide what to do with them.
